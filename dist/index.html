@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataSetu · Decision Lab</title><meta name="description" content="Business analytics, decision simulation and CSV data error detection."><link rel="stylesheet" href="style.css"></head><body>
 <header><div class="brand"><div class="mark">D</div><div>DataSetu <span>Decision Lab</span></div></div><div class="pill"><i></i> Local computation</div></header>
-<div class="shell"><aside><div class="nav" role="navigation" aria-label="Workspace"><button data-page="errors">Data error detection</button><button data-page="enterprise" class="selected">Enterprise intelligence</button><button data-page="analysis">Decision simulator</button><button data-page="data">Dataset &amp; quality</button></div><div class="source"><b>Simulator dataset</b><small id="source">Bihar sales · synthetic</small><div id="quality"></div><button id="openData">Manage simulator data</button></div><div class="sidefoot">Amity University<br>Major project · Group 18<br><span>Research prototype</span></div></aside>
+<div class="shell"><aside><div class="nav" role="navigation" aria-label="Workspace"><button data-page="errors">Data error detection</button><button data-page="multi">Multi-Dataset Intelligence</button><button data-page="enterprise" class="selected">Enterprise intelligence</button><button data-page="analysis">Decision simulator</button><button data-page="data">Dataset &amp; quality</button></div><div class="source"><b>Simulator dataset</b><small id="source">Bihar sales · synthetic</small><div id="quality"></div><button id="openData">Manage simulator data</button></div><div class="sidefoot">Amity University<br>Major project · Group 18<br><span>Research prototype</span></div></aside>
 <main><section id="enterprise" class="page">
 <div class="heading"><div><p class="eyebrow">DATASETU 2.0 · ENTERPRISE INTELLIGENCE</p><h1>From data to defensible decisions.</h1><p>Explore retail and banking performance, competing metrics, regional drivers and data integrity.</p></div><button class="secondary" id="entExport" disabled>Export aggregate evidence</button></div>
 <div class="panel"><div class="dataset-buttons"><button class="primary" id="loadRetail">Synthetic retail</button><button class="secondary" id="loadBank">Synthetic banking</button><button class="secondary" id="loadBad">Sample with errors</button><label class="filebtn" for="enterpriseFile">Upload your CSV</label><input id="enterpriseFile" type="file" accept=".csv,text/csv" class="visually-hidden"></div><p id="entSource" class="hint" role="status">Loading sample…</p><div id="entQuality"></div><div class="queryrow" style="margin-top:14px"><input id="entQuestion" aria-label="Business question" placeholder="Which region performs best?"><button id="entAsk" class="primary">Ask DataSetu</button></div><div id="entExamples" class="chips"></div><p id="entAnswer" class="hint" role="status">Supported English, Hindi and Hinglish templates. Other questions are declined.</p><div class="filterrow"><label>Group by<select id="entDimension"><option value="region">Region</option><option value="category">Category</option></select></label><label>Period<select id="entPeriod"><option value="all">All dates</option></select></label><label>Metric question<select id="entMetric"><option value="compare">Compare definitions</option><option value="volume">Primary amount</option><option value="value">Secondary amount</option><option value="rate">Value per amount</option></select></label></div></div>
@@ -18,4 +18,195 @@
 <div class="panel"><div class="dataset-buttons"><label class="filebtn" for="errorFile">Upload CSV</label><input id="errorFile" type="file" accept=".csv,text/csv" class="visually-hidden"><button id="errorSample" class="secondary">Try sample with errors</button><button id="errorRetail" class="secondary">Retail sample</button><button id="errorBank" class="secondary">Banking sample</button></div><p class="hint" id="errorSource">Choose a file or a sample to begin.</p></div>
 <div id="errorSummary" aria-live="polite"></div><div id="errorChart"></div>
 <div class="panel hidden" id="errorDetails"><div class="heading" style="margin-bottom:12px"><div><h2>Detected issues</h2><p>Errors require correction. Warnings are potential issues that need context.</p></div><label>Severity <select id="severityFilter"><option value="all">All issues</option><option>Error</option><option>Warning</option></select></label></div><div class="tablewrap" id="errorTable"></div><p class="hint" id="errorPages"></p></div>
-</section></main></div><script type="module" src="app.mjs"></script><script type="module" src="enterprise-ui.mjs"></script><script type="module" src="quality-ui.mjs"></script></body></html>
+</section><section id="multi" class="page hidden">
+<style>
+#multi .controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+#multi label{flex:1;min-width:155px;font-weight:600;font-size:14px}
+#multi .panel{margin:16px 0;min-width:0}
+#multi .scroll{overflow:auto;max-height:355px}
+#multi h2{margin:0 0 12px}
+#multi .track{height:9px;background:#e7eef1;border-radius:5px;overflow:hidden;margin:5px 0 14px}
+#multi .track div{height:100%;background:#00796b}
+#multi p,#multi #bars{overflow-wrap:anywhere}
+#multi small{color:#536778}
+#multi input{max-width:100%}
+</style>
+<p class="eyebrow">MULTI-DATASET INTELLIGENCE</p>
+<h1>Compare CSV files</h1>
+<p>Choose 2–10 files together, up to 25 MB and 100,000 rows combined. Files stay in this browser. For growth, compare the earliest period first.</p>
+<div class="panel"><div class="controls">
+<label>CSV files<br><input id="many" type="file" multiple accept=".csv,text/csv"></label>
+<button class="primary" id="demoMany">Try three years</button><button id="clearMany" class="secondary">Clear</button></div>
+<p id="manyStatus" role="status"></p></div>
+<div id="multiResults" hidden>
+<div class="panel"><h2>Compare performance</h2>
+<p id="common"></p>
+<div class="controls">
+<label>Measure<select id="measure"></select></label>
+<label>Group by<select id="dimension"></select></label>
+<label>File order<select id="ordering"><option>As listed</option><option>Filename A–Z</option><option>Reverse list</option></select></label>
+</div>
+<label>Ask about the selected measure<select id="multiQuestion"><option>Which file has the highest total?</option><option>Which groups declined?</option><option>Which keys are missing?</option><option>Which file has the most errors?</option></select></label>
+<p id="insight"></p><div id="bars"></div><div id="summary" class="scroll"></div>
+<small>Totals include all numeric entries, including duplicates. Blank or nonnumeric entries are skipped. Growth compares adjacent files with a positive baseline. Use matching units.</small>
+<p id="trend"></p><div class="scroll" id="groups"></div>
+<button id="saveSummary" class="secondary">Download comparison</button></div>
+<div class="panel"><h2>Match records</h2>
+<div class="controls"><label>Shared key<select id="matchKey"></select></label>
+<label>Include<select id="joinMode"><option>All keys (full outer)</option><option>Keys in every file (inner)</option><option>First file keys (left)</option><option>Missing in any file</option></select></label>
+<button class="primary" id="saveJoin">Download joined CSV</button></div>
+<p>Keys are case-sensitive. Blank keys are excluded. Repeated keys are flagged and collapsed to the first row per file to avoid multiplying records.</p>
+<p id="matchInfo"></p><div class="scroll" id="matches"></div></div>
+<div class="panel"><h2>Combined error report</h2><p id="issueInfo"></p>
+<button class="secondary" id="saveIssues">Download all issues</button><div id="issueList" class="scroll"></div></div>
+</div>
+<script type="module">
+import {readCSV} from './enterprise.mjs';
+import {detectErrors} from './quality.mjs';
+const el=id=>document.getElementById(id), pick=id=>el(id).value;
+const fmt=n=>n==null?'—':n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const total='Row count', none='No grouping';
+let files=[], generation=0;
+function table(id,rows){
+ const t=document.createElement('table');
+ rows.slice(0,101).forEach((row,i)=>{
+  const tr=t.insertRow();
+  for(const value of row){
+   const cell=document.createElement(i?'td':'th');
+   cell.textContent=value;tr.append(cell);
+  }
+ });
+ el(id).replaceChildren(t);
+ if(rows.length>101)el(id).append('Showing the first 100 rows. Download for all results.');
+}
+function download(name,rows){
+ const quote=v=>'"'+String(v).replace(/^\s*[=+@-]/,m=>typeof v==='number'?m:"'"+m).replaceAll('"','""')+'"';
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+ a.download=name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function choices(id,cols,initial){
+ const s=el(id);s.replaceChildren(...cols.map(c=>new Option(c,c)));
+ if(cols.includes(initial))s.value=initial;
+}
+function clear(){
+ generation++;files=[];el('multiResults').hidden=true;el('manyStatus').textContent='';
+ for(const id of ['saveSummary','saveJoin','saveIssues'])el(id).onclick=null;
+ for(const id of ['summary','groups','matches','issueList','bars','common','trend','insight','matchInfo','issueInfo','measure','dimension','matchKey'])el(id).replaceChildren();
+ el('multiQuestion').selectedIndex=el('joinMode').selectedIndex=el('ordering').selectedIndex=0;
+}
+async function load(list){
+ clear();const token=generation;
+ try{
+  if(list.length<2||list.length>10||list.reduce((s,f)=>s+f.size,0)>25*1024**2)throw Error('Choose 2–10 CSV files totaling at most 25 MB.');
+  el('manyStatus').textContent='Reading files…';
+  const batch=[];let count=0;
+  for(const f of list){
+   const text=await f.text();if(token!==generation)return;
+   try{
+    const rows=readCSV(text),cols=rows.shift().cells.map(x=>x.toLowerCase());
+    if(cols.some(x=>!x)||new Set(cols).size!==cols.length)throw Error('Use unique, nonblank column names.');
+    count+=rows.length;if(count>100000)throw Error('Reduce the combined row count to 100,000.');
+    batch.push({name:(batch.length+1)+' · '+f.name,file:f.name,cols,rows,issues:detectErrors(text).issues});
+   }catch(e){throw Error(f.name+' — '+e.message)}
+  }
+  files=batch;
+  const shared=files[0].cols.filter(c=>files.every(f=>f.cols.includes(c)));
+  el('common').textContent=shared.length?'Shared columns: '+shared.join(', '):'No shared columns. Compare row counts and errors, or rename matching headers to enable joins.';
+  choices('measure',[total,...shared],shared.find(c=>/^(total_sales|revenue|sales|amount|loan_amount|profit)$/.test(c)));
+  choices('dimension',[none,...shared],shared.find(c=>/^(product|category|region)$/.test(c)));
+  choices('matchKey',shared,shared.find(c=>/(^id$|_id$|^sku$)/.test(c)));
+  el('manyStatus').textContent=files.length+' files · '+fmt(count)+' rows loaded';
+  render();el('multiResults').hidden=false;
+ }catch(e){clear();el('manyStatus').textContent=e.message}
+}
+function render(){
+ const order=el('ordering').selectedIndex, data=files.slice();
+ if(order===1)data.sort((a,b)=>a.file.localeCompare(b.file,undefined,{numeric:true}));
+ if(order===2)data.reverse();
+ const m=pick('measure'),dim=pick('dimension'),key=pick('matchKey'),mode=el('joinMode').selectedIndex;
+ const groups=new Map(),keys=new Set(),issues=[['File','Line','Column','Severity','Issue','Details']];
+ const stats=data.map((f,i)=>{
+  const mi=f.cols.indexOf(m),di=f.cols.indexOf(dim),ki=f.cols.indexOf(key),index=new Map();
+  let sum=0,valid=0;
+  for(const issue of f.issues)issues.push([f.name,issue.line,issue.column,issue.severity,issue.type,issue.detail]);
+  for(const {cells,line} of f.rows){
+   const v=cells[mi],x=m===total?1:/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(v)?Number(v):NaN;
+   if(Number.isFinite(x)){
+    sum+=x;valid++;
+    if(di>=0){
+     const g=cells[di]||'(blank)';
+     if(!groups.has(g))groups.set(g,Array(data.length).fill(null));
+     groups.get(g)[i]+=x;
+    }
+   }
+   if(ki<0)continue;
+   const k=cells[ki];
+   if(!k)issues.push([f.name,line,key,'Warning','Blank key','Excluded from join']);
+   else if(index.has(k))issues.push([f.name,line,key,'Warning','Repeated key','First occurrence used']);
+   else{keys.add(k);index.set(k,cells)}
+  }
+  return {index,value:valid?sum:null,skipped:f.rows.length-valid};
+ });
+ const values=stats.map(s=>s.value),max=values.reduce((a,v)=>Math.max(a,Math.abs(v)),0);
+ const best=values.reduce((a,v)=>v==null?a:Math.max(a,v),-Infinity);
+ el('insight').textContent=best===-Infinity?'Choose a numeric measure or Row count.':'Highest '+m+': '+data.filter((_,i)=>values[i]===best).map(f=>f.name).join(', ')+' · '+fmt(best);
+ el('bars').replaceChildren();
+ const report=[['Dataset','Rows',m,'Growth','Skipped','Errors','Warnings']];
+ data.forEach((f,i)=>{
+  const v=values[i],prev=values[i-1],growth=v!=null&&prev>0?fmt(100*(v-prev)/prev)+'%':'—';
+  const track=document.createElement('div'),bar=document.createElement('div');track.className='track';
+  bar.style.width=(max?100*Math.abs(v)/max:0)+'%';if(v<0)bar.style.background='#b64c30';
+  track.append(bar);el('bars').append(f.name+' · '+fmt(v),track);
+  const errors=f.issues.filter(x=>x.severity==='Error').length;
+  report.push([f.name,f.rows.length,v??'',growth,stats[i].skipped,errors,f.issues.length-errors]);
+ });
+ table('summary',report);
+ const names=data.map(f=>f.name),groupRows=[[dim,...names,'Last minus first']];
+ let down=0;
+ for(const [g,a] of groups){
+  const delta=a[0]!=null&&a.at(-1)!=null?a.at(-1)-a[0]:null;
+  if(delta<0)down++;
+  groupRows.push([g,...a.map(v=>v??''),delta??'']);
+ }
+ const header=groupRows.shift();groupRows.sort((a,b)=>(a.at(-1)===''?Infinity:a.at(-1))-(b.at(-1)===''?Infinity:b.at(-1)));groupRows.unshift(header);
+ el('trend').textContent=groups.size?down+' groups declined from first to last. Largest declines appear first.':'';
+ el('groups').replaceChildren();if(groups.size)table('groups',groupRows);
+ el('saveSummary').onclick=()=>download('comparison',groups.size?report.concat([[]],groupRows):report);
+ const selected=[],preview=[[key,...names]];let missing=0,shared=0;
+ for(const k of keys){
+  const present=stats.map(s=>s.index.has(k));
+  if(present.filter(Boolean).length>1)shared++;
+  const all=present.every(Boolean);
+  if(!all){missing++;present.forEach((p,i)=>{if(!p)issues.push([names[i],'',key,'Review','Missing key',k])})}
+  if([true,all,present[0],!all][mode]){
+   selected.push(k);if(preview.length<=100)preview.push([k,...present.map(p=>p?'Present':'Missing')]);
+  }
+ }
+ el('matchInfo').textContent=key?shared+' keys occur in multiple files · '+missing+' incomplete keys · '+selected.length+' selected. Preview shows up to 100.':'A shared column is required to match records.';
+ el('matches').replaceChildren();if(key)table('matches',preview);
+ const width=data.reduce((a,f)=>a+f.cols.length,0);
+ const large=selected.length*width>2000000;
+ el('saveJoin').disabled=!selected.length||large;
+ if(large)el('matchInfo').append(' Narrow the selection to export at most 2 million cells.');
+ el('saveJoin').onclick=()=>download('joined',[[key,...data.flatMap(f=>f.cols.map(c=>f.name+'.'+c))],...selected.map(k=>[k,...data.flatMap((f,i)=>f.cols.map((_,j)=>stats[i].index.get(k)?.[j]??''))])]);
+ el('issueInfo').textContent=(issues.length-1)+' findings including key checks. Missing keys can be expected when comparing different periods.';
+ const question=el('multiQuestion').selectedIndex;
+ const answer=t=>el('insight').textContent=t;
+ if(question===1)answer(groups.size?down+' declined. '+groupRows.slice(1,11).filter(r=>r.at(-1)<0).map(r=>r[0]+' ('+fmt(r.at(-1))+')').join(', '):'Choose a grouping column and a numeric measure.');
+ if(question===2)answer(key?missing+' keys missing from at least one file. '+issues.filter(r=>r[4]==='Missing key').slice(0,6).map(r=>r[5]+' missing from '+r[0]).join(' · '):'No shared key.');
+ if(question===3){
+  const worst=Math.max(...report.slice(1).map(r=>r[5]));
+  answer(worst?report.slice(1).filter(r=>r[5]===worst).map(r=>r[0]).join(', ')+' · '+worst+' errors':'No errors under the current checks.');
+ }
+ table('issueList',issues);el('saveIssues').onclick=()=>download('issues',issues);
+}
+for(const id of ['multiQuestion','measure','dimension','ordering','matchKey','joinMode'])el(id).onchange=render;
+el('many').onchange=e=>load([...e.target.files]);
+el('clearMany').onclick=()=>{el('many').value='';clear()};
+el('demoMany').onclick=()=>{
+ el('many').value='';
+ load(['A,Tea,100,20\nB,Rice,200,30','A,Tea,90,15\nC,Milk,240,32','A,Tea,80,10\nB,Rice,250,50\nC,Milk,120,22'].map((s,i)=>new File(['sku,product,sales,profit\n'+s],(2024+i)+'.csv')));
+};
+</script></section>
+</main></div><script type="module" src="app.mjs"></script><script type="module" src="enterprise-ui.mjs"></script><script type="module" src="quality-ui.mjs"></script></body></html>
