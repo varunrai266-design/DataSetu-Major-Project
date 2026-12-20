@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+node_modules/
+.venv/
+upload/
+private_data/
+datasets_master_enterprise_production.csv
+datasets_fintech_retail_banking.csv
