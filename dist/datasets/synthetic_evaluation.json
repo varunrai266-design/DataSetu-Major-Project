@@ -1,0 +1,504 @@
+{
+  "synthetic_retail": {
+    "file": "synthetic_retail.csv",
+    "rows": 14400,
+    "columns": 7,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "missing_ids": 0,
+    "invalid_dates": 0,
+    "invalid_metric_values": 0,
+    "negative_volume": 0,
+    "negative_value": 0,
+    "missing_region": 0,
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "totals": {
+      "total_sales": 251821950.62,
+      "gross_profit": 34936517.19
+    },
+    "groups": [
+      {
+        "region": "East",
+        "total_sales": 43357413.41,
+        "gross_profit": 6068654.79,
+        "value_per_volume_pct": 14.0
+      },
+      {
+        "region": "North",
+        "total_sales": 81957164.11,
+        "gross_profit": 5746786.99,
+        "value_per_volume_pct": 7.01
+      },
+      {
+        "region": "South",
+        "total_sales": 66056649.54,
+        "gross_profit": 15882634.33,
+        "value_per_volume_pct": 24.04
+      },
+      {
+        "region": "West",
+        "total_sales": 60450723.56,
+        "gross_profit": 7238441.08,
+        "value_per_volume_pct": 11.97
+      }
+    ],
+    "volume_leader": "North",
+    "value_leader": "South",
+    "rate_leader": "South",
+    "independent_sql_check": "pass",
+    "recorded_hot_complaints": 1095,
+    "missing_complaint_status": 11962,
+    "monthly": [
+      {
+        "month": "2023-01",
+        "volume": 5617326.86
+      },
+      {
+        "month": "2023-02",
+        "volume": 5809160.34
+      },
+      {
+        "month": "2023-03",
+        "volume": 6630436.2
+      },
+      {
+        "month": "2023-04",
+        "volume": 6914737.47
+      },
+      {
+        "month": "2023-05",
+        "volume": 6945800.11
+      },
+      {
+        "month": "2023-06",
+        "volume": 6472384.09
+      },
+      {
+        "month": "2023-07",
+        "volume": 5920340.57
+      },
+      {
+        "month": "2023-08",
+        "volume": 5529603.27
+      },
+      {
+        "month": "2023-09",
+        "volume": 5170454.15
+      },
+      {
+        "month": "2023-10",
+        "volume": 6453051.84
+      },
+      {
+        "month": "2023-11",
+        "volume": 6706850.7
+      },
+      {
+        "month": "2023-12",
+        "volume": 5790242.55
+      },
+      {
+        "month": "2024-01",
+        "volume": 6207895.6
+      },
+      {
+        "month": "2024-02",
+        "volume": 7202804.61
+      },
+      {
+        "month": "2024-03",
+        "volume": 7889120.6
+      },
+      {
+        "month": "2024-04",
+        "volume": 7868256.4
+      },
+      {
+        "month": "2024-05",
+        "volume": 7543868.92
+      },
+      {
+        "month": "2024-06",
+        "volume": 7331466.12
+      },
+      {
+        "month": "2024-07",
+        "volume": 6566454.51
+      },
+      {
+        "month": "2024-08",
+        "volume": 6430140.96
+      },
+      {
+        "month": "2024-09",
+        "volume": 5780086.25
+      },
+      {
+        "month": "2024-10",
+        "volume": 7365891.28
+      },
+      {
+        "month": "2024-11",
+        "volume": 7642655.76
+      },
+      {
+        "month": "2024-12",
+        "volume": 6409185.38
+      },
+      {
+        "month": "2025-01",
+        "volume": 7083143.26
+      },
+      {
+        "month": "2025-02",
+        "volume": 7871125.64
+      },
+      {
+        "month": "2025-03",
+        "volume": 9204868.23
+      },
+      {
+        "month": "2025-04",
+        "volume": 8732847.47
+      },
+      {
+        "month": "2025-05",
+        "volume": 8554847.67
+      },
+      {
+        "month": "2025-06",
+        "volume": 7814541.81
+      },
+      {
+        "month": "2025-07",
+        "volume": 7228206.15
+      },
+      {
+        "month": "2025-08",
+        "volume": 7180244.26
+      },
+      {
+        "month": "2025-09",
+        "volume": 6474243.11
+      },
+      {
+        "month": "2025-10",
+        "volume": 8200544.65
+      },
+      {
+        "month": "2025-11",
+        "volume": 8094816.63
+      },
+      {
+        "month": "2025-12",
+        "volume": 7184307.2
+      }
+    ],
+    "forecast_holdout": {
+      "training_months": 30,
+      "held_out_months": 6,
+      "train_through": "2025-06",
+      "test_from": "2025-07",
+      "test_through": "2025-12",
+      "seasonal_naive": {
+        "MAE": 694657.98,
+        "WAPE_pct": 9.4
+      },
+      "trend_seasonality_regression": {
+        "MAE": 236918.46,
+        "WAPE_pct": 3.2
+      },
+      "results": [
+        {
+          "month": "2025-07",
+          "actual": 7228206.15,
+          "seasonal_naive": 6566454.51,
+          "regression": 7650458.76
+        },
+        {
+          "month": "2025-08",
+          "actual": 7180244.26,
+          "seasonal_naive": 6430140.96,
+          "regression": 7100180.75
+        },
+        {
+          "month": "2025-09",
+          "actual": 6474243.11,
+          "seasonal_naive": 5780086.25,
+          "regression": 6724173.94
+        },
+        {
+          "month": "2025-10",
+          "actual": 8200544.65,
+          "seasonal_naive": 7365891.28,
+          "regression": 8227724.48
+        },
+        {
+          "month": "2025-11",
+          "actual": 8094816.63,
+          "seasonal_naive": 7642655.76,
+          "regression": 8482213.55
+        },
+        {
+          "month": "2025-12",
+          "actual": 7184307.2,
+          "seasonal_naive": 6409185.38,
+          "regression": 7438994.26
+        }
+      ],
+      "method": "Least squares with trend, sine/cosine month and October/November indicator; six-month fixed holdout. No tuning on the holdout."
+    }
+  },
+  "synthetic_banking": {
+    "file": "synthetic_banking.csv",
+    "rows": 18000,
+    "columns": 9,
+    "duplicate_rows": 0,
+    "duplicate_ids": 0,
+    "missing_ids": 0,
+    "invalid_dates": 0,
+    "invalid_metric_values": 0,
+    "negative_volume": 0,
+    "negative_value": 0,
+    "missing_region": 0,
+    "start": "2023-01-01",
+    "end": "2025-12-31",
+    "totals": {
+      "loan_amount": 6370577021.51,
+      "bank_income": 453668583.53
+    },
+    "groups": [
+      {
+        "region": "East",
+        "loan_amount": 837599054.03,
+        "bank_income": 67104355.99,
+        "value_per_volume_pct": 8.01
+      },
+      {
+        "region": "North",
+        "loan_amount": 1736054283.29,
+        "bank_income": 95086134.36,
+        "value_per_volume_pct": 5.48
+      },
+      {
+        "region": "South",
+        "loan_amount": 1509019158.23,
+        "bank_income": 211423498.97,
+        "value_per_volume_pct": 14.01
+      },
+      {
+        "region": "West",
+        "loan_amount": 2287904525.96,
+        "bank_income": 80054594.21,
+        "value_per_volume_pct": 3.5
+      }
+    ],
+    "volume_leader": "West",
+    "value_leader": "South",
+    "rate_leader": "South",
+    "independent_sql_check": "pass",
+    "default_flag_true": 851,
+    "reported_default_flag_rate_pct": 4.73,
+    "monthly": [
+      {
+        "month": "2023-01",
+        "volume": 154918798.39
+      },
+      {
+        "month": "2023-02",
+        "volume": 156809793.07
+      },
+      {
+        "month": "2023-03",
+        "volume": 159727163.01
+      },
+      {
+        "month": "2023-04",
+        "volume": 162902065.79
+      },
+      {
+        "month": "2023-05",
+        "volume": 160481538.85
+      },
+      {
+        "month": "2023-06",
+        "volume": 162499681.29
+      },
+      {
+        "month": "2023-07",
+        "volume": 163999299.04
+      },
+      {
+        "month": "2023-08",
+        "volume": 170247545.47
+      },
+      {
+        "month": "2023-09",
+        "volume": 167268822.55
+      },
+      {
+        "month": "2023-10",
+        "volume": 169487766.22
+      },
+      {
+        "month": "2023-11",
+        "volume": 169318804.86
+      },
+      {
+        "month": "2023-12",
+        "volume": 169845418.71
+      },
+      {
+        "month": "2024-01",
+        "volume": 169036783.38
+      },
+      {
+        "month": "2024-02",
+        "volume": 172495349.94
+      },
+      {
+        "month": "2024-03",
+        "volume": 177574079.91
+      },
+      {
+        "month": "2024-04",
+        "volume": 172722719.12
+      },
+      {
+        "month": "2024-05",
+        "volume": 177124323.01
+      },
+      {
+        "month": "2024-06",
+        "volume": 180639493.33
+      },
+      {
+        "month": "2024-07",
+        "volume": 176640363.59
+      },
+      {
+        "month": "2024-08",
+        "volume": 178740061.99
+      },
+      {
+        "month": "2024-09",
+        "volume": 187131904.07
+      },
+      {
+        "month": "2024-10",
+        "volume": 180121411.5
+      },
+      {
+        "month": "2024-11",
+        "volume": 179762676.86
+      },
+      {
+        "month": "2024-12",
+        "volume": 183212279.12
+      },
+      {
+        "month": "2025-01",
+        "volume": 185067572.0
+      },
+      {
+        "month": "2025-02",
+        "volume": 179948565.44
+      },
+      {
+        "month": "2025-03",
+        "volume": 189725421.96
+      },
+      {
+        "month": "2025-04",
+        "volume": 190744643.73
+      },
+      {
+        "month": "2025-05",
+        "volume": 184870849.8
+      },
+      {
+        "month": "2025-06",
+        "volume": 191709967.25
+      },
+      {
+        "month": "2025-07",
+        "volume": 190490919.14
+      },
+      {
+        "month": "2025-08",
+        "volume": 189363995.0
+      },
+      {
+        "month": "2025-09",
+        "volume": 186874901.99
+      },
+      {
+        "month": "2025-10",
+        "volume": 192468329.3
+      },
+      {
+        "month": "2025-11",
+        "volume": 192616579.12
+      },
+      {
+        "month": "2025-12",
+        "volume": 193987133.71
+      }
+    ],
+    "forecast_holdout": {
+      "training_months": 30,
+      "held_out_months": 6,
+      "train_through": "2025-06",
+      "test_from": "2025-07",
+      "test_through": "2025-12",
+      "seasonal_naive": {
+        "MAE": 10117860.88,
+        "WAPE_pct": 5.3
+      },
+      "trend_seasonality_regression": {
+        "MAE": 4025456.25,
+        "WAPE_pct": 2.11
+      },
+      "results": [
+        {
+          "month": "2025-07",
+          "actual": 190490919.14,
+          "seasonal_naive": 176640363.59,
+          "regression": 193045783.44
+        },
+        {
+          "month": "2025-08",
+          "actual": 189363995.0,
+          "seasonal_naive": 178740061.99,
+          "regression": 194389182.12
+        },
+        {
+          "month": "2025-09",
+          "actual": 186874901.99,
+          "seasonal_naive": 187131904.07,
+          "regression": 195391353.23
+        },
+        {
+          "month": "2025-10",
+          "actual": 192468329.3,
+          "seasonal_naive": 180121411.5,
+          "regression": 194774070.04
+        },
+        {
+          "month": "2025-11",
+          "actual": 192616579.12,
+          "seasonal_naive": 179762676.86,
+          "regression": 195279366.45
+        },
+        {
+          "month": "2025-12",
+          "actual": 193987133.71,
+          "seasonal_naive": 183212279.12,
+          "regression": 197074840.49
+        }
+      ],
+      "method": "Least squares with trend, sine/cosine month and October/November indicator; six-month fixed holdout. No tuning on the holdout."
+    }
+  }
+}
